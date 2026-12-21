@@ -31,6 +31,18 @@ defined('MOODLE_INTERNAL') || die();
  * @return bool
  */
 function xmldb_local_solicitacaoacesso_upgrade($oldversion) {
-    // Sem passos de upgrade ainda. Adicionar aqui em versões futuras.
+    global $DB;
+
+    $dbman = $DB->get_manager();
+
+    if ($oldversion < 2026100700) {
+        $table = new xmldb_table('local_solicitacaoacesso_req');
+        $field = new xmldb_field('country', XMLDB_TYPE_CHAR, '2', null, XMLDB_NOTNULL, null, '', 'workplace');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026100700, 'local', 'solicitacaoacesso');
+    }
+
     return true;
 }

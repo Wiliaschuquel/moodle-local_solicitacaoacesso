@@ -59,6 +59,7 @@ class provider implements
                 'lastname'    => 'privacy:metadata:req:lastname',
                 'email'       => 'privacy:metadata:req:email',
                 'workplace'   => 'privacy:metadata:req:workplace',
+                'country'     => 'privacy:metadata:req:country',
                 'username'    => 'privacy:metadata:req:username',
                 'timecreated' => 'privacy:metadata:req:timecreated',
             ],
@@ -118,6 +119,7 @@ class provider implements
                     'lastname'    => $record->lastname,
                     'email'       => $record->email,
                     'workplace'   => $record->workplace,
+                    'country'     => $record->country,
                     'username'    => $record->username,
                     'timecreated' => \core_privacy\local\request\transform::datetime($record->timecreated),
                 ];

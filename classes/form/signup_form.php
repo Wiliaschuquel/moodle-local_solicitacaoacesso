@@ -56,6 +56,13 @@ class signup_form extends \moodleform {
         $mform->setType('workplace', PARAM_TEXT);
         $mform->addRule('workplace', get_string('required'), 'required', null, 'client');
 
+        // Country: native Moodle list (already localised).
+        $countries = get_string_manager()->get_list_of_countries();
+        $countryoptions = ['' => get_string('selectacountry') . '...'] + $countries;
+        $mform->addElement('select', 'country', get_string('country'), $countryoptions);
+        $mform->setType('country', PARAM_ALPHA);
+        $mform->addRule('country', get_string('required'), 'required', null, 'client');
+
         $this->add_action_buttons(true, get_string('submitrequest', 'local_solicitacaoacesso'));
     }
 

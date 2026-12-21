@@ -162,6 +162,7 @@ class manager {
         $record->lastname = trim($data->lastname);
         $record->email = $email;
         $record->workplace = trim($data->workplace);
+        $record->country = isset($data->country) ? $data->country : '';
         $record->username = self::generate_username($email);
         $record->status = self::STATUS_PENDING;
         $record->lang = current_language();
@@ -204,6 +205,7 @@ class manager {
         $newuser->email = $request->email;
         $newuser->firstname = $request->firstname;
         $newuser->lastname = $request->lastname;
+        $newuser->country = !empty($request->country) ? $request->country : '';
         $newuser->lang = !empty($request->lang) ? $request->lang : $CFG->lang;
         // Random password the student never learns; they set their own via token.
         $newuser->password = random_string(20) . 'aA1!';

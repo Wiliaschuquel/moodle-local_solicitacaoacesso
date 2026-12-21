@@ -108,5 +108,6 @@ $string['privacy:metadata:req:firstname'] = 'O nome informado na solicitação.'
 $string['privacy:metadata:req:lastname'] = 'O sobrenome informado na solicitação.';
 $string['privacy:metadata:req:email'] = 'O e-mail informado na solicitação.';
 $string['privacy:metadata:req:workplace'] = 'O local de trabalho informado na solicitação.';
+$string['privacy:metadata:req:country'] = 'O país selecionado na solicitação.';
 $string['privacy:metadata:req:username'] = 'O nome de usuário gerado para a solicitação.';
 $string['privacy:metadata:req:timecreated'] = 'A data em que a solicitação foi criada.';

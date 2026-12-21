@@ -11,7 +11,7 @@ recusa, e o novo usuário recebe um e-mail com um link para **definir a própria
 ## Fluxo
 
 1. Na tela de login aparece o link **"Solicitar acesso"**.
-2. O visitante informa nome, sobrenome, e-mail e local de trabalho.
+2. O visitante informa nome, sobrenome, e-mail, local de trabalho e país.
    O nome de usuário é gerado automaticamente a partir do e-mail.
 3. Os administradores (ou a lista de e-mails configurada) recebem um aviso.
 4. No painel, o administrador **aprova** ou **recusa** (com motivo). Na tela de
