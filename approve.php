@@ -20,10 +20,11 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// Approve action handler (with confirmation).
+// Approve a request (optionally granting access to one or more courses).
 
 require(__DIR__ . '/../../config.php');
 
+use local_solicitacaoacesso\form\approve_form;
 use local_solicitacaoacesso\local\manager;
 
 require_login();
@@ -32,45 +33,44 @@ $context = context_system::instance();
 require_capability('local/solicitacaoacesso:manage', $context);
 
 $id = required_param('id', PARAM_INT);
-$action = required_param('action', PARAM_ALPHA);
-require_sesskey();
 
 $request = $DB->get_record('local_solicitacaoacesso_req', ['id' => $id], '*', MUST_EXIST);
 
 $manageurl = new moodle_url('/local/solicitacaoacesso/manage.php');
 
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/solicitacaoacesso/action.php', ['id' => $id, 'action' => $action]));
+$PAGE->set_url(new moodle_url('/local/solicitacaoacesso/approve.php', ['id' => $id]));
 $PAGE->set_pagelayout('admin');
-$PAGE->set_title(get_string('managetitle', 'local_solicitacaoacesso'));
-$PAGE->set_heading(get_string('managetitle', 'local_solicitacaoacesso'));
+$PAGE->set_title(get_string('approvetitle', 'local_solicitacaoacesso'));
+$PAGE->set_heading(get_string('approvetitle', 'local_solicitacaoacesso'));
 
-if ($action !== 'approve') {
-    redirect($manageurl);
-}
-
-// Already processed?
 if ((int) $request->status !== manager::STATUS_PENDING) {
     redirect($manageurl, get_string('alreadyprocessed', 'local_solicitacaoacesso'), null,
         \core\output\notification::NOTIFY_WARNING);
 }
 
-$confirm = optional_param('confirm', 0, PARAM_BOOL);
+$applicant = s($request->firstname . ' ' . $request->lastname) . ' (' . s($request->email) . ')';
+$mform = new approve_form(null, ['applicant' => $applicant]);
+$mform->set_data(['id' => $id]);
 
-if (!$confirm) {
-    $confirmurl = new moodle_url('/local/solicitacaoacesso/action.php', [
-        'id' => $id, 'action' => 'approve', 'confirm' => 1, 'sesskey' => sesskey(),
-    ]);
-    $message = get_string('confirmapprove', 'local_solicitacaoacesso',
-        (object) ['name' => s($request->firstname . ' ' . $request->lastname), 'email' => s($request->email)]);
+if ($mform->is_cancelled()) {
+    redirect($manageurl);
+} else if ($data = $mform->get_data()) {
+    require_sesskey();
 
-    echo $OUTPUT->header();
-    echo $OUTPUT->confirm($message, $confirmurl, $manageurl);
-    echo $OUTPUT->footer();
-    exit;
+    $courseids = [];
+    if (isset($data->courses)) {
+        $courseids = (array) $data->courses;
+    }
+
+    manager::approve_request($request, $USER->id, $courseids);
+
+    redirect($manageurl, get_string('approved_done', 'local_solicitacaoacesso'), null,
+        \core\output\notification::NOTIFY_SUCCESS);
 }
 
-manager::approve_request($request, $USER->id);
-
-redirect($manageurl, get_string('approved_done', 'local_solicitacaoacesso'), null,
-    \core\output\notification::NOTIFY_SUCCESS);
+echo $OUTPUT->header();
+echo html_writer::tag('p', get_string('confirmapprove', 'local_solicitacaoacesso',
+    (object) ['name' => s($request->firstname . ' ' . $request->lastname), 'email' => s($request->email)]));
+$mform->display();
+echo $OUTPUT->footer();

@@ -186,9 +186,10 @@ class manager {
      *
      * @param \stdClass $request request record.
      * @param int $adminid id of the admin performing the action.
+     * @param int[] $courseids courses to enrol the student into (optional).
      * @return \stdClass the created user record.
      */
-    public static function approve_request($request, $adminid) {
+    public static function approve_request($request, $adminid, $courseids = []) {
         global $DB, $CFG;
 
         require_once($CFG->dirroot . '/user/lib.php');
@@ -226,6 +227,9 @@ class manager {
                 cohort_add_member($cohortid, $userid);
             }
         }
+
+        // Enrol in the selected courses (manual enrolment, role student).
+        self::enrol_in_courses($userid, $courseids);
 
         // Generate the set-password token.
         $token = random_string(32);
@@ -299,6 +303,10 @@ class manager {
      */
     public static function get_request_by_token($token) {
         global $DB;
+
+        if ($token === '' || $token === null) {
+            return false;
+        }
 
         $request = $DB->get_record('local_solicitacaoacesso_req', [
             'settoken' => $token,
@@ -414,6 +422,74 @@ class manager {
         $u->auth = 'manual';
         $u->emailstop = 0;
         return $u;
+    }
+
+    /**
+     * Enrols a user into the given courses using manual enrolment as student.
+     *
+     * Silently skips courses that don't exist, the site home, and (per course)
+     * any failure, so one bad course never aborts an approval already made.
+     *
+     * @param int $userid
+     * @param int[] $courseids
+     * @return void
+     */
+    protected static function enrol_in_courses($userid, $courseids) {
+        global $DB, $CFG;
+
+        if (empty($courseids)) {
+            return;
+        }
+
+        require_once($CFG->dirroot . '/lib/enrollib.php');
+
+        $manual = enrol_get_plugin('manual');
+        if (!$manual) {
+            return; // Manual enrolment disabled site-wide.
+        }
+
+        // Resolve the student role id.
+        $roleid = null;
+        $studentroles = get_archetype_roles('student');
+        if (!empty($studentroles)) {
+            $firstrole = reset($studentroles);
+            $roleid = $firstrole->id;
+        }
+
+        foreach ($courseids as $courseid) {
+            $courseid = (int) $courseid;
+            if ($courseid <= 0 || $courseid == SITEID) {
+                continue;
+            }
+            if (!$DB->record_exists('course', ['id' => $courseid])) {
+                continue;
+            }
+
+            try {
+                $instance = $DB->get_record('enrol',
+                    ['courseid' => $courseid, 'enrol' => 'manual'], '*', IGNORE_MULTIPLE);
+
+                if (!$instance) {
+                    $course = get_course($courseid);
+                    $instanceid = $manual->add_default_instance($course);
+                    if ($instanceid) {
+                        $instance = $DB->get_record('enrol', ['id' => $instanceid]);
+                    }
+                }
+
+                if ($instance) {
+                    if ($roleid) {
+                        $manual->enrol_user($instance, $userid, $roleid);
+                    } else {
+                        $manual->enrol_user($instance, $userid);
+                    }
+                }
+            } catch (\Exception $e) {
+                // Skip this course; keep going.
+                debugging('local_solicitacaoacesso: enrol failed for course ' . $courseid
+                    . ': ' . $e->getMessage(), DEBUG_DEVELOPER);
+            }
+        }
     }
 
     /**

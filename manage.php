@@ -101,8 +101,8 @@ foreach ($requests as $req) {
     $actions = '';
 
     if ((int) $req->status === manager::STATUS_PENDING) {
-        $approveurl = new moodle_url('/local/solicitacaoacesso/action.php', [
-            'id' => $req->id, 'action' => 'approve', 'sesskey' => sesskey(),
+        $approveurl = new moodle_url('/local/solicitacaoacesso/approve.php', [
+            'id' => $req->id, 'sesskey' => sesskey(),
         ]);
         $rejecturl = new moodle_url('/local/solicitacaoacesso/reject.php', [
             'id' => $req->id, 'sesskey' => sesskey(),

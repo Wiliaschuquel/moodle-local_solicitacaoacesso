@@ -69,6 +69,9 @@ $string['viewprofile'] = 'View profile';
 $string['alreadyprocessed'] = 'This request has already been processed.';
 $string['confirmapprove'] = 'Approve the request from {$a->name} ({$a->email})? An account will be created and a set-password email will be sent.';
 $string['approved_done'] = 'The request was approved and the user was notified.';
+$string['approvetitle'] = 'Approve request';
+$string['approvecourses'] = 'Courses to grant access';
+$string['approvecourses_help'] = 'Optional. Select one or more courses the student will be enrolled into (manual enrolment, as Student) upon approval. Leave empty to approve without enrolling in any course.';
 
 // Reject.
 $string['rejecttitle'] = 'Reject request';

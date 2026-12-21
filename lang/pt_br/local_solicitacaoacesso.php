@@ -69,6 +69,9 @@ $string['viewprofile'] = 'Ver perfil';
 $string['alreadyprocessed'] = 'Esta solicitação já foi processada.';
 $string['confirmapprove'] = 'Aprovar a solicitação de {$a->name} ({$a->email})? Uma conta será criada e um e-mail para definição de senha será enviado.';
 $string['approved_done'] = 'A solicitação foi aprovada e o usuário foi notificado.';
+$string['approvetitle'] = 'Aprovar solicitação';
+$string['approvecourses'] = 'Cursos a liberar';
+$string['approvecourses_help'] = 'Opcional. Selecione um ou mais cursos em que o aluno será inscrito (inscrição manual, como Estudante) ao aprovar. Deixe em branco para aprovar sem inscrever em nenhum curso.';
 
 // Recusa.
 $string['rejecttitle'] = 'Recusar solicitação';

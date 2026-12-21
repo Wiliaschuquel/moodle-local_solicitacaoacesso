@@ -14,8 +14,11 @@ recusa, e o novo usuário recebe um e-mail com um link para **definir a própria
 2. O visitante informa nome, sobrenome, e-mail e local de trabalho.
    O nome de usuário é gerado automaticamente a partir do e-mail.
 3. Os administradores (ou a lista de e-mails configurada) recebem um aviso.
-4. No painel, o administrador **aprova** ou **recusa** (com motivo).
-5. Ao aprovar: a conta é criada, o aluno é (opcionalmente) inscrito em uma
+4. No painel, o administrador **aprova** ou **recusa** (com motivo). Na tela de
+   aprovação há um campo de **busca de cursos** (seleção múltipla, opcional)
+   para já liberar o acesso aos cursos escolhidos.
+5. Ao aprovar: a conta é criada, o aluno é inscrito nos **cursos selecionados**
+   (inscrição manual, como Estudante), é (opcionalmente) inscrito em uma
    coorte, e recebe um e-mail com o link para definir a senha.
 6. Ao recusar: o aluno recebe um e-mail com o motivo. Nenhuma conta é criada.
 

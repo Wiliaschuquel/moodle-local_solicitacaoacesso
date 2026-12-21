@@ -27,7 +27,9 @@ require(__DIR__ . '/../../config.php');
 use local_solicitacaoacesso\form\setpassword_form;
 use local_solicitacaoacesso\local\manager;
 
-$token = required_param('token', PARAM_ALPHANUM);
+// Use optional_param so that a missing token shows the friendly "invalid link"
+// message below instead of a raw Moodle error page.
+$token = optional_param('token', '', PARAM_ALPHANUM);
 
 $context = context_system::instance();
 
