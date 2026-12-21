@@ -50,7 +50,14 @@ if ((int) $request->status !== manager::STATUS_PENDING) {
 }
 
 $applicant = s($request->firstname . ' ' . $request->lastname) . ' (' . s($request->email) . ')';
-$mform = new approve_form(null, ['applicant' => $applicant]);
+
+$countryname = '';
+if (!empty($request->country)) {
+    $countries = get_string_manager()->get_list_of_countries();
+    $countryname = isset($countries[$request->country]) ? $countries[$request->country] : $request->country;
+}
+
+$mform = new approve_form(null, ['applicant' => $applicant, 'country' => $countryname]);
 $mform->set_data(['id' => $id]);
 
 if ($mform->is_cancelled()) {

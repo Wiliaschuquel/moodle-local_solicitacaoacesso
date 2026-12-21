@@ -84,11 +84,14 @@ if (empty($requests)) {
     exit;
 }
 
+$countries = get_string_manager()->get_list_of_countries();
+
 $table = new html_table();
 $table->head = [
     get_string('fullname'),
     get_string('email'),
     get_string('workplace', 'local_solicitacaoacesso'),
+    get_string('country'),
     get_string('username'),
     get_string('date'),
     get_string('status'),
@@ -97,6 +100,11 @@ $table->head = [
 $table->attributes['class'] = 'generaltable';
 
 foreach ($requests as $req) {
+    $countryname = '-';
+    if (!empty($req->country)) {
+        $countryname = isset($countries[$req->country]) ? $countries[$req->country] : $req->country;
+    }
+
     $fullname = s($req->firstname . ' ' . $req->lastname);
     $actions = '';
 
@@ -123,6 +131,7 @@ foreach ($requests as $req) {
         $fullname,
         s($req->email),
         s($req->workplace),
+        s($countryname),
         s($req->username),
         userdate($req->timecreated),
         manager::status_label($req->status),

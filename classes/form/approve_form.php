@@ -44,6 +44,11 @@ class approve_form extends \moodleform {
         $mform->addElement('static', 'applicant', get_string('applicant', 'local_solicitacaoacesso'),
             $this->_customdata['applicant']);
 
+        if (!empty($this->_customdata['country'])) {
+            $mform->addElement('static', 'countrydisplay', get_string('country'),
+                $this->_customdata['country']);
+        }
+
         // Native searchable course selector (autocomplete), multiple selection,
         // optional. Front page is excluded by default.
         $mform->addElement('course', 'courses',
