@@ -68,3 +68,14 @@ administradores do site. Pode ser atribuída a outros papéis, se desejado.
   versão de forma consciente em um ambiente específico.
 - O painel de privacidade cobre os dados vinculados a contas já criadas.
   Solicitações pendentes/recusadas (sem conta) são gerenciadas pelo painel.
+
+## Histórico de versões
+
+| Versão | Mudanças |
+| --- | --- |
+| 1.2.1 | O país aparece no painel de solicitações e na tela de aprovação. |
+| 1.2.0 | Campo **País** no formulário de solicitação (nova coluna `country`, adicionada no upgrade). |
+| 1.1.1 | A tela de aprovação ganhou a busca de cursos, e o aluno já é inscrito nos cursos escolhidos ao aprovar. |
+| 1.0.0 | Primeira versão: solicitação, aprovação ou recusa e link para definir a senha. |
+
+Os ZIPs de cada versão estão nas [releases](../../releases).
